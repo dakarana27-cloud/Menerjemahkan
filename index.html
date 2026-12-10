@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汉语桥梁 · Latihan Terjemahan & Grammar Mandarin ↔ Indonesia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            chinese: ['"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            },
+            jade: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.7);
+    }
+    .bar-transition {
+      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hanzi-text {
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+  <!-- Toast Notification Container (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Toggle Button (Appears when Top Bar or Sidebar is hidden / Zen Mode) -->
+  <div id="floating-controls" class="fixed top-3 right-3 z-40 flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px]">
+    <button onclick="restoreBars()" title="Tampilkan Kembali Bilah Navigasi & Pengaturan"
+      class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/90 dark:bg-white/95 text-white dark:text-slate-900 shadow-lg backdrop-blur-md text-xs font-semibold hover:scale-105 active:scale-95 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span>Tampilkan Bar</span>
+    </button>
+  </div>
+
+  <!-- TOP HEADER BAR (Hideable / Collapsible) -->
+  <header id="top-bar" class="bar-transition sticky top-0 z-30 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <button id="sidebar-toggle-btn" onclick="toggleSidebar()" title="Sembunyikan/Tampilkan Sidebar Pengaturan & Riwayat"
+          class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16" />
+          </svg>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-amber-500 flex items-center justify-center text-white font-bold hanzi-text text-lg shadow-sm">
+            桥
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5">
+              <span>Hànyǔ Qiáoliáng</span>
+              <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">
+                HSK 4–5 · CN ↔ ID
+              </span>
+            </h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Jembatan Terjemahan & Grammar Menengah-Atas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Direction Pill Switcher in Header -->
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+        <button onclick="setDirection('zh-id')" id="btn-dir-zh-id"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <span class="hanzi-text">中</span>
+          <span>→</span>
+          <span>ID</span>
+        </button>
+        <button onclick="setDirection('id-zh')" id="btn-dir-id-zh"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+          <span>ID</span>
+          <span>→</span>
+          <span class="hanzi-text">中</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: Stats, Theme, Hide Bars -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Score Badge -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50 text-xs font-semibold text-amber-800 dark:text-amber-300">
+          <span>🔥 Streak: <strong id="stat-streak">0</strong></span>
+          <span class="text-amber-300 dark:text-amber-700">|</span>
+          <span>⭐ Rata-rata: <strong id="stat-avg">-</strong></span>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" title="Ganti Tema Terang / Gelap"
+          class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Hide Top Bar / Zen Mode Button -->
+        <button onclick="hideTopBar()" title="Sembunyikan Bar Atas (Mode Fokus)"
+          class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+          </svg>
+          <span class="hidden lg:inline">Sembunyikan Bar</span>
+        </button>
+
+        <!-- Full Zen Mode Button -->
+        <button onclick="toggleZenMode()" title="Sembunyikan Semua Bar (Mode Fokus Penuh)"
+          class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 transition">
+          Zen
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex max-w-7xl w-full mx-auto relative">
+
+    <!-- COLLAPSIBLE SIDEBAR (Settings, Vocabulary Bank & History) -->
+    <aside id="left-sidebar"
+      class="bar-transition w-80 shrink-0 border-r border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 backdrop-blur-sm flex flex-col overflow-hidden z-20 fixed lg:static inset-y-0 left-0 shadow-xl lg:shadow-none">
+      
+      <!-- Sidebar Header -->
+      <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Panel Latihan & Koleksi</span>
+        <button onclick="toggleSidebar()" title="Sembunyikan Sidebar"
+          class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition flex items-center gap-1 text-xs font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+
+      <!-- Sidebar Tabs -->
+      <div class="grid grid-cols-3 gap-1 p-2 mx-3 mt-3 bg-slate-100 dark:bg-slate-800/90 rounded-xl text-xs font-semibold">
+        <button onclick="switchSidebarTab('settings')" id="tab-btn-settings" class="py-1.5 rounded-lg transition bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white">
+          Pengaturan
+        </button>
+        <button onclick="switchSidebarTab('vocab')" id="tab-btn-vocab" class="py-1.5 rounded-lg transition text-slate-600 dark:text-slate-400">
+          Kosakata (<span id="saved-vocab-count">0</span>)
+        </button>
+        <button onclick="switchSidebarTab('history')" id="tab-btn-history" class="py-1.5 rounded-lg transition text-slate-600 dark:text-slate-400">
+          Riwayat
+        </button>
+      </div>
+
+      <!-- Sidebar Content Area -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5">
+        
+        <!-- TAB 1: SETTINGS -->
+        <div id="sidebar-tab-settings" class="space-y-4">
+          <!-- Level Selection -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Tingkat Kesulitan (HSK 4–5)</label>
+            <select id="select-level" onchange="onFilterChange()"
+              class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Semua (HSK 4–5)" selected>Semua (HSK 4–5) · Menengah-Atas</option>
+              <option value="HSK 4">HSK 4 · Menengah Mandiri</option>
+              <option value="HSK 5">HSK 5 · Menengah-Atas Kompleks</option>
+            </select>
+          </div>
+
+          <!-- Topic Selection -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Topik Kalimat HSK 4–5</label>
+            <select id="select-topic" onchange="onFilterChange()"
+              class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Semua">Semua Topik</option>
+              <option value="Dunia Kerja & Manajemen Proyek">Dunia Kerja & Manajemen Proyek</option>
+              <option value="Teknis & Keselamatan Operasional">Teknis & Keselamatan Operasional</option>
+              <option value="Ekonomi & Keputusan Bisnis">Ekonomi & Keputusan Bisnis</option>
+              <option value="Pengembangan Diri & Sosial">Pengembangan Diri & Sosial</option>
+              <option value="Situasi Kompleks">Situasi Kompleks</option>
+            </select>
+          </div>
+
+          <!-- Speech Speed Control -->
+          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold">Kecepatan Suara TTS</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Pelafalan kalimat Mandarin</div>
+            </div>
+            <div class="flex items-center bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+              <button type="button" onclick="setSpeechRate(0.75)" id="btn-rate-075"
+                class="px-2 py-1 rounded-md transition text-slate-600 dark:text-slate-400">
+                0.75x
+              </button>
+              <button type="button" onclick="setSpeechRate(1.0)" id="btn-rate-100"
+                class="px-2 py-1 rounded-md transition bg-brand-600 text-white shadow-2xs">
+                1.0x
+              </button>
+            </div>
+          </div>
+
+          <!-- Pinyin Display Toggle -->
+          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold">Tampilkan Pinyin Soal</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Matikan untuk melatih baca Hanzi</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-pinyin" checked onchange="togglePinyinVisibility()" class="sr-only peer">
+              <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-600"></div>
+            </label>
+          </div>
+
+          <!-- Auto-TTS Toggle -->
+          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold">Suara Otomatis (TTS)</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Bacakan Mandarin saat soal muncul</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggle-autotts" class="sr-only peer">
+              <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-jade-600"></div>
+            </label>
+          </div>
+
+          <!-- AI Question Generator Action -->
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="generateAIQuestion()" id="btn-generate-ai"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-700 hover:to-amber-700 text-white font-semibold text-xs shadow-md shadow-brand-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Buat Soal Baru dengan AI</span>
+            </button>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+              Menggunakan Gemini AI untuk merangkai kalimat kontekstual sesuai level & topik pilihan Anda.
+            </p>
+          </div>
+
+          <!-- Quick Grammar Cheat Sheet Card -->
+          <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 space-y-2">
+            <div class="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+              <span>💡</span>
+              <span>Kunci Grammar HSK 4–5</span>
+            </div>
+            <ul class="text-[11px] text-amber-800/90 dark:text-amber-200/80 space-y-1.5 list-disc pl-4">
+              <li><strong>Konjungsi Korelatif:</strong> <span class="hanzi-text">既然…就…</span> (karena sudah… maka…), <span class="hanzi-text">不仅…反而…</span> (bukan hanya tidak… malah…), <span class="hanzi-text">无论…都…</span> (apa pun… tetap…).</li>
+              <li><strong>Konstruksi <span class="hanzi-text">把</span> (bǎ):</strong> Memindahkan objek ke depan predikat untuk menonjolkan perlakuan atau perubahan hasil pada objek tersebut.</li>
+              <li><strong>Pelengkap Hasil/Arah:</strong> Gabungan verba + hasil/arah seperti <span class="hanzi-text">解决好</span>, <span class="hanzi-text">提出来</span>, <span class="hanzi-text">落实下去</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TAB 2: SAVED VOCABULARY -->
+        <div id="sidebar-tab-vocab" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Kosakata Tersimpan</span>
+            <button onclick="clearSavedVocab()" class="text-[11px] text-brand-600 hover:underline">Hapus Semua</button>
+          </div>
+          <div id="vocab-list-container" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: HISTORY -->
+        <div id="sidebar-tab-history" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Riwayat Latihan</span>
+            <button onclick="clearHistory()" class="text-[11px] text-brand-600 hover:underline">Bersihkan</button>
+          </div>
+          <div id="history-list-container" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-10 hidden lg:hidden"></div>
+
+    <!-- MAIN PRACTICE AREA -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full space-y-6">
+
+      <!-- Mini Floating Toolbar inside Main Area when Top Bar is Hidden -->
+      <div id="compact-status-strip" class="hidden items-center justify-between px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-brand-600 hanzi-text">汉语桥梁</span>
+          <span class="text-slate-400">•</span>
+          <span id="compact-dir-label" class="font-semibold">Mandarin → Indonesia</span>
+          <span class="text-slate-400">•</span>
+          <span id="compact-level-label" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-medium">HSK 4</span>
+        </div>
+        <button onclick="restoreBars()" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">
+          Munculkan Bar
+        </button>
+      </div>
+
+      <!-- QUESTION CARD -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-5 relative overflow-hidden">
+        <!-- Decorative subtle accent -->
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-brand-500 via-amber-500 to-jade-500"></div>
+
+        <!-- Card Top Metadata & Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="badge-direction" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/50">
+              Mandarin → Indonesia
+            </span>
+            <span id="badge-level" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              HSK 4
+            </span>
+            <span id="badge-topic" class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">
+              Dunia Kerja & Manajemen Proyek
+            </span>
+            <span id="badge-source" class="px-2 py-0.5 rounded-md text-[11px] font-medium text-slate-400">
+              Bank Soal
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Quick Speech Speed Pill -->
+            <button onclick="cycleSpeechRate()" id="btn-card-rate" title="Ganti Kecepatan Suara (0.75x / 1.0x)"
+              class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+              1.0x
+            </button>
+
+            <!-- Audio Speak Button -->
+            <button onclick="speakCurrentSource()" id="btn-speak-source" title="Dengarkan Pelafalan (TTS)"
+              class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-950/50 text-slate-700 dark:text-slate-200 hover:text-brand-600 transition flex items-center gap-1.5 text-xs font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              <span class="hidden sm:inline">Dengar</span>
+            </button>
+
+            <!-- Next Question Button -->
+            <button onclick="nextQuestion()" title="Soal Berikutnya"
+              class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+              <span>Soal Lain</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Source Sentence Display -->
+        <div class="py-3 space-y-2">
+          <div id="question-pinyin" class="text-sm sm:text-base font-medium text-brand-600 dark:text-brand-400 tracking-wide">
+            Jìrán dàjiā dōu tóngyì zhège fāng'àn, wǒmen jiù ànzhào jìhuà tuījìn ba.
+          </div>
+          <div id="question-text" class="text-2xl sm:text-3xl font-bold leading-snug text-slate-900 dark:text-white hanzi-text">
+            既然大家都同意这个方案，我们就按照计划推进吧。
+          </div>
+          <div id="question-hint-box" class="hidden pt-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300">
+              <span>💡 Petunjuk Pola:</span>
+              <span id="question-hint-text" class="font-medium"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Translation Input -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="user-answer" id="input-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Tulis terjemahan Bahasa Indonesia Anda:
+            </label>
+            <button onclick="toggleHint()" class="text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline">
+              Tampilkan Petunjuk
+            </button>
+          </div>
+
+          <textarea id="user-answer" rows="3"
+            placeholder="Ketik terjemahan Anda di sini... (Tekan Ctrl+Enter untuk memeriksa)"
+            class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-800 transition resize-none hanzi-text"></textarea>
+
+          <!-- Action Buttons Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2">
+              <button onclick="generateAIQuestion()"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 transition flex items-center gap-1.5">
+                <span>✨ Soal AI Baru</span>
+              </button>
+              <button onclick="revealInstantExplanation()"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 transition">
+                Lihat Pembahasan Langsung
+              </button>
+            </div>
+
+            <button onclick="evaluateTranslation()" id="btn-submit"
+              class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 flex items-center gap-2 transition active:scale-[0.98]">
+              <span>Periksa & Jelaskan Grammar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOADING INDICATOR -->
+      <div id="loading-panel" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mx-auto"></div>
+        <div class="text-sm font-semibold text-slate-700 dark:text-slate-200" id="loading-text">AI sedang menganalisis terjemahan dan struktur grammar kedua bahasa...</div>
+        <p class="text-xs text-slate-500">Membandingkan urutan sintaksis, partikel, dan nuansa makna</p>
+      </div>
+
+      <!-- EVALUATION & COMPARATIVE GRAMMAR RESULT PANEL -->
+      <section id="result-panel" class="hidden space-y-6 animate-fade-up">
+
+        <!-- 1. Score & Ideal Translation Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-4">
+              <div id="score-badge" class="w-16 h-16 rounded-2xl bg-jade-50 dark:bg-jade-950/60 border border-jade-200 dark:border-jade-800 flex flex-col items-center justify-center shrink-0">
+                <span id="score-value" class="text-xl font-extrabold text-jade-600 dark:text-jade-400">95</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-jade-700/70 dark:text-jade-300/70">Skor</span>
+              </div>
+              <div>
+                <div id="score-verdict" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  Sangat Akurat & Alami!
+                </div>
+                <p id="score-feedback" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
+                  Terjemahan Anda menangkap makna lampau (了) dan keterangan tempat (在书店) dengan tepat.
+                </p>
+              </div>
+            </div>
+
+            <button onclick="speakTargetMandarin()"
+              class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-jade-50 dark:bg-jade-950/50 hover:bg-jade-100 dark:hover:bg-jade-900/60 text-jade-700 dark:text-jade-300 text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              <span>Dengar Mandarin</span>
+            </button>
+          </div>
+
+          <!-- Reference Translations -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Terjemahan Referensi Utama</div>
+              <div id="ref-main-text" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white hanzi-text">
+                Saya kemarin membeli sebuah buku bahasa Mandarin di toko buku.
+              </div>
+              <div id="ref-main-pinyin" class="text-xs font-medium text-brand-600 dark:text-brand-400"></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Alternatif Nuansa Alami</div>
+              <div id="ref-alt-text" class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 hanzi-text">
+                Kemarin saya beli buku Mandarin di toko buku.
+              </div>
+              <div id="ref-alt-note" class="text-xs text-slate-500 dark:text-slate-400">
+                Lebih kasual untuk percakapan sehari-hari.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. COMPARATIVE GRAMMAR BRIDGE CARD (Mandarin vs Indonesia) -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-lg">
+                🌉
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  Jembatan Grammar: Mandarin vs. Indonesia
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Memahami cara kerja struktur kalimat kedua bahasa agar tidak menerjemahkan kata per kata
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Sentence Structure Alignment -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-amber-50/40 dark:from-slate-800/80 dark:to-amber-950/20 border border-amber-200/60 dark:border-amber-800/40 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+              Peta Perbandingan Susunan Kalimat
+            </div>
+            <div id="grammar-alignment-grid" class="flex flex-wrap gap-2">
+              <!-- Populated dynamically with mapped chunks -->
+            </div>
+          </div>
+
+          <!-- Detailed Comparative Grammar Rules -->
+          <div id="grammar-points-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- 3. WORD-BY-WORD VOCABULARY BREAKDOWN -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Bedah Kosakata Kalimat</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Klik ikon speaker untuk pelafalan atau simpan ke daftar hafalan</p>
+            </div>
+          </div>
+
+          <div id="vocab-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BUILT-IN CURATED QUESTION BANK (HSK 4 & HSK 5 INTERMEDIATE-UPPER)
+    // =========================================================================
+    const BUILTIN_QUESTIONS = [
+      {
+        id: 'hsk4_1',
+        level: 'HSK 4',
+        topic: 'Dunia Kerja & Manajemen Proyek',
+        zh: '既然大家都同意这个方案，我们就按照计划推进吧。',
+        pinyin: "Jìrán dàjiā dōu tóngyì zhège fāng'àn, wǒmen jiù ànzhào jìhuà tuījìn ba.",
+        idText: 'Karena semua orang sudah menyetujui proposal ini, mari kita jalankan sesuai rencana.',
+        altId: 'Berhubung semua sepakat dengan rancangan ini, kita lanjutkan saja sesuai jadwal.',
+        altZh: '既然大伙儿都赞成这个方案，咱们就按计划推进吧。',
+        hint: 'Perhatikan pasangan konjungsi kausal 既然…就… (karena sudah diketahui faktanya…, maka…) serta preposisi 按照 (berdasarkan/sesuai).',
+        alignment: [
+          { zh: '既然', pinyin: 'jìrán', id: 'Karena (sudah terbukti)', role: 'Konjungsi Alasan' },
+          { zh: '大家都同意', pinyin: 'dàjiā dōu tóngyì', id: 'semua orang menyetujui', role: 'Subjek + Adverbia + Verba' },
+          { zh: '这个方案', pinyin: "zhège fāng'àn", id: 'proposal / skema ini', role: 'Objek' },
+          { zh: '我们就', pinyin: 'wǒmen jiù', id: 'maka kita', role: 'Subjek + Penghubung 就' },
+          { zh: '按照计划', pinyin: 'ànzhào jìhuà', id: 'sesuai rencana', role: 'Frasa Preposisi' },
+          { zh: '推进吧', pinyin: 'tuījìn ba', id: 'jalankan / dorong maju ya', role: 'Predikat + Partikel 吧' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Konjungsi 既然 (jìrán) … 就 (jiù) … vs Karena … Maka …',
+            mandarinRule: '既然 dipakai ketika alasan di klausa pertama merupakan fakta yang sudah diketahui atau disepakati bersama oleh pembicara dan lawan bicara, lalu diikuti 就 sebelum predikat klausa kedua.',
+            indoRule: 'Dalam bahasa Indonesia profesional, 既然 diterjemahkan sebagai "karena / berhubung (sudah)...", sedangkan kata "maka" sering kali cukup tersirat atau bersifat opsional.'
+          },
+          {
+            title: '2. Preposisi 按照 (ànzhào) Sebelum Kata Kerja',
+            mandarinRule: 'Frasa 按照计划 (sesuai rencana) berfungsi sebagai keterangan cara/acuan yang wajib diletakkan SEBELUM kata kerja utama 推进 (menjalankan/memajukan).',
+            indoRule: 'Dalam bahasa Indonesia, "sesuai rencana" berada di akhir kalimat setelah verba ("jalankan sesuai rencana").',
+            bridgeTip: 'Di HSK 4–5, frasa preposisi seperti 按照 (berdasarkan), 根据 (menurut), dan 通过 (melalui) hampir selalu diletakkan sebelum predikat utama.'
+          }
+        ],
+        vocab: [
+          { hanzi: '既然', pinyin: 'jìrán', meaning: 'karena (sudah) / berhubung', pos: 'Konjungsi', hsk: 'HSK 4' },
+          { hanzi: '方案', pinyin: "fāng'àn", meaning: 'proposal / rancangan / skema', pos: 'Nomina', hsk: 'HSK 5' },
+          { hanzi: '按照', pinyin: 'ànzhào', meaning: 'sesuai dengan / berdasarkan', pos: 'Preposisi', hsk: 'HSK 4' },
+          { hanzi: '计划', pinyin: 'jìhuà', meaning: 'rencana / merencanakan', pos: 'Nomina/Verba', hsk: 'HSK 4' },
+          { hanzi: '推进', pinyin: 'tuījìn', meaning: 'mendorong maju / mengeksekusi', pos: 'Verba', hsk: 'HSK 5' }
+        ]
+      },
+      {
+        id: 'hsk4_2',
+        level: 'HSK 4',
+        topic: 'Teknis & Keselamatan Operasional',
+        zh: '操作人员必须严格遵守安全规定，把风险降到最低。',
+        pinyin: 'Cāozuò rényuán bìxū yángé zūnshǒu ānquán guīdìng, bǎ fēngxiǎn jiàng dào zuìdī.',
+        idText: 'Operator wajib mematuhi peraturan keselamatan secara ketat untuk menekan risiko hingga titik terendah.',
+        altId: 'Petugas operasional harus menaati aturan keselamatan dengan ketat agar risikonya seminimal mungkin.',
+        altZh: '工作人员务必严格执行安全规范，将风险降至最低。',
+        hint: 'Perhatikan konstruksi 把 (bǎ) yang memindahkan objek 风险 (risiko) sebelum verba 降 (menurunkan) + pelengkap hasil 到最低.',
+        alignment: [
+          { zh: '操作人员', pinyin: 'cāozuò rényuán', id: 'Operator / petugas', role: 'Subjek' },
+          { zh: '必须', pinyin: 'bìxū', id: 'wajib / harus', role: 'Verba Modal' },
+          { zh: '严格遵守', pinyin: 'yángé zūnshǒu', id: 'mematuhi secara ketat', role: 'Adverbia + Predikat' },
+          { zh: '安全规定', pinyin: 'ānquán guīdìng', id: 'peraturan keselamatan', role: 'Objek' },
+          { zh: '把风险', pinyin: 'bǎ fēngxiǎn', id: '(menjadikan) risiko', role: 'Konstruksi 把 + Objek' },
+          { zh: '降到最低', pinyin: 'jiàng dào zuìdī', id: 'diturunkan hingga terendah', role: 'Verba + Pelengkap Hasil' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Konstruksi 把 (bǎ) + Objek + Verba + Pelengkap Hasil',
+            mandarinRule: 'Struktur 把风险降到最低 menonjolkan perlakuan terhadap objek 风险 (risiko) sehingga mencapai keadaan akhir 到最低 (turun ke level terendah).',
+            indoRule: 'Bahasa Indonesia tidak memiliki partikel khusus seperti 把, sehingga diterjemahkan dengan verba transitif aktif ("menekan risiko hingga...") atau klausa tujuan ("agar risiko turun...").',
+            bridgeTip: 'Setiap kali melihat pola [把 + A + Verba + 到/成/好], bacalah maknanya sebagai: "membuat A menjadi [hasil verba]".'
+          },
+          {
+            title: '2. Modifikasi Verba dengan Adjektiva Dua Suku Kata (严格遵守)',
+            mandarinRule: 'Adjektiva 严格 (ketat) diletakkan langsung di depan verba 遵守 (mematuhi) sebagai keterangan cara.',
+            indoRule: 'Dalam bahasa Indonesia, keterangan cara "secara ketat / dengan ketat" diletakkan setelah objek.'
+          }
+        ],
+        vocab: [
+          { hanzi: '操作', pinyin: 'cāozuò', meaning: 'mengoperasikan / operasional', pos: 'Verba', hsk: 'HSK 5' },
+          { hanzi: '严格', pinyin: 'yángé', meaning: 'ketat / disiplin', pos: 'Adjektiva', hsk: 'HSK 4' },
+          { hanzi: '遵守', pinyin: 'zūnshǒu', meaning: 'mematuhi / menaati', pos: 'Verba', hsk: 'HSK 4' },
+          { hanzi: '规定', pinyin: 'guīdìng', meaning: 'peraturan / ketentuan', pos: 'Nomina', hsk: 'HSK 4' },
+          { hanzi: '风险', pinyin: 'fēngxiǎn', meaning: 'risiko', pos: 'Nomina', hsk: 'HSK 5' },
+          { hanzi: '降低', pinyin: 'jiàngdī', meaning: 'menurunkan / mengurangi', pos: 'Verba', hsk: 'HSK 4' }
+        ]
+      },
+      {
+        id: 'hsk4_3',
+        level: 'HSK 4',
+        topic: 'Pengembangan Diri & Sosial',
+        zh: '随着科技的不断发展，人们的沟通方式变得越来越多样化。',
+        pinyin: 'Suízhe kējì de bùduàn fāzhǎn, rénmen de gōutōng fāngshì biànde yuèláiyuè duōyànghuà.',
+        idText: 'Seiring dengan terus berkembangnya ilmu pengetahuan dan teknologi, cara berkomunikasi masyarakat menjadi semakin beragam.',
+        altId: 'Sejalan dengan perkembangan teknologi yang berkelanjutan, pola komunikasi orang-orang makin bervariasi.',
+        altZh: '伴随着科技的持续进步，人们的交流方式越来越多元化。',
+        hint: 'Perhatikan preposisi 随着 (seiring dengan) di awal kalimat dan pola perubahan bertahap 越来越 (semakin lama semakin...).',
+        alignment: [
+          { zh: '随着', pinyin: 'suízhe', id: 'Seiring dengan', role: 'Preposisi Latar' },
+          { zh: '科技的不断发展', pinyin: 'kējì de bùduàn fāzhǎn', id: 'perkembangan teknologi yang terus-menerus', role: 'Frasa Nominal' },
+          { zh: '人们的沟通方式', pinyin: 'rénmen de gōutōng fāngshì', id: 'cara komunikasi masyarakat', role: 'Subjek' },
+          { zh: '变得', pinyin: 'biànde', id: 'berubah menjadi', role: 'Verba + 得' },
+          { zh: '越来越多样化', pinyin: 'yuèláiyuè duōyànghuà', id: 'semakin beragam', role: 'Adverbia + Adjektiva' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Preposisi 随着 (suízhe) sebagai Latar Perubahan',
+            mandarinRule: '随着 diikuti frasa benda atau verba yang dinominalkan (科技的不断发展) untuk menunjukkan faktor pemicu perubahan di klausa utama.',
+            indoRule: 'Sejajar dengan preposisi "Seiring dengan / Sejalan dengan" di awal kalimat majemuk bahasa Indonesia.'
+          },
+          {
+            title: '2. Pola 变得 (biànde) + 越来越 (yuèláiyuè) + Adjektiva',
+            mandarinRule: '变得 menyatakan proses perubahan kondisi, diikuti 越来越 yang menunjukkan peningkatan intensitas seiring waktu.',
+            indoRule: 'Diterjemahkan menjadi "menjadi semakin [kata sifat]". Ingat: 越来越 tidak boleh diikuti angka pasti.'
+          }
+        ],
+        vocab: [
+          { hanzi: '随着', pinyin: 'suízhe', meaning: 'seiring dengan / mengikuti', pos: 'Preposisi', hsk: 'HSK 4' },
+          { hanzi: '科技', pinyin: 'kējì', meaning: 'ilmu pengetahuan dan teknologi', pos: 'Nomina', hsk: 'HSK 4' },
+          { hanzi: '不断', pinyin: 'bùduàn', meaning: 'terus-menerus / berkelanjutan', pos: 'Adverbia', hsk: 'HSK 4' },
+          { hanzi: '沟通', pinyin: 'gōutōng', meaning: 'berkomunikasi / komunikasi', pos: 'Verba/Nomina', hsk: 'HSK 5' },
+          { hanzi: '方式', pinyin: 'fāngshì', meaning: 'cara / metode / pola', pos: 'Nomina', hsk: 'HSK 4' },
+          { hanzi: '多样化', pinyin: 'duōyànghuà', meaning: 'beragam / terdiversifikasi', pos: 'Adjektiva', hsk: 'HSK 5' }
+        ]
+      },
+      {
+        id: 'hsk5_1',
+        level: 'HSK 5',
+        topic: 'Ekonomi & Keputusan Bisnis',
+        zh: '这项措施不仅没有缓解交通拥堵，反而使市中心的车流量进一步增加了。',
+        pinyin: 'Zhè xiàng cuòshī bùjǐn méiyǒu huǎnjiě jiāotōng yōngdǔ, fǎn’ér shǐ shìzhōngxīn de chēliúliàng jìnyībù zēngjiā le.',
+        idText: 'Kebijakan ini bukan hanya tidak meredakan kemacetan lalu lintas, melainkan justru membuat volume kendaraan di pusat kota semakin meningkat.',
+        altId: 'Langkah ini bukannya mengurangi macet, malah membuat arus kendaraan di pusat kota bertambah padat.',
+        altZh: '这个政策不但没能改善拥堵状况，反而让市区的交通压力更大了。',
+        hint: 'Perhatikan konjungsi kontras tak terduga 不仅没有…反而… (bukan hanya tidak…, malah justru…) serta verba kausatif 使 (membuat).',
+        alignment: [
+          { zh: '这项措施', pinyin: 'zhè xiàng cuòshī', id: 'Kebijakan / langkah ini', role: 'Subjek' },
+          { zh: '不仅没有缓解', pinyin: 'bùjǐn méiyǒu huǎnjiě', id: 'bukan hanya tidak meredakan', role: 'Konjungsi + Negasi + Verba' },
+          { zh: '交通拥堵', pinyin: 'jiāotōng yōngdǔ', id: 'kemacetan lalu lintas', role: 'Objek 1' },
+          { zh: '反而使', pinyin: "fǎn'ér shǐ", id: 'melainkan justru membuat', role: 'Konjungsi Kontras + Kausatif' },
+          { zh: '市中心的车流量', pinyin: 'shìzhōngxīn de chēliúliàng', id: 'volume kendaraan pusat kota', role: 'Objek Kausatif' },
+          { zh: '进一步增加了', pinyin: 'jìnyībù zēngjiā le', id: 'meningkat lebih lanjut', role: 'Adverbia + Predikat + 了' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Konjungsi 不仅…反而… (fǎn’ér) untuk Hasil Berlawanan',
+            mandarinRule: 'Berbeda dari 不仅…而且… yang menambah hal searah, pasangan 不仅没有…反而… menandakan hasil yang bertolak belakang dari harapan awal.',
+            indoRule: 'Dalam bahasa Indonesia baku, padanan paling tepat adalah "bukan hanya tidak…, melainkan justru / malah…".',
+            bridgeTip: 'Kata 反而 sering kali dapat berdiri sendiri di klausa kedua untuk menegaskan makna "sebaliknya / justru".'
+          },
+          {
+            title: '2. Verba Kausatif 使 (shǐ) dalam Bahasa Tulis Resmi',
+            mandarinRule: '使 (membuat/menyebabkan) umum dipakai dalam berita, laporan, dan tulisan formal HSK 5 dibandingkan 让 (ràng) yang lebih lisan.',
+            indoRule: 'Diterjemahkan sebagai "membuat / menyebabkan / mengakibatkan".'
+          }
+        ],
+        vocab: [
+          { hanzi: '措施', pinyin: 'cuòshī', meaning: 'langkah / kebijakan / tindakan', pos: 'Nomina', hsk: 'HSK 5' },
+          { hanzi: '缓解', pinyin: 'huǎnjiě', meaning: 'meredakan / meringankan', pos: 'Verba', hsk: 'HSK 5' },
+          { hanzi: '拥堵', pinyin: 'yōngdǔ', meaning: 'macet / padat tersumbat', pos: 'Adjektiva/Verba', hsk: 'HSK 5' },
+          { hanzi: '反而', pinyin: "fǎn'ér", meaning: 'sebaliknya / malah justru', pos: 'Adverbia/Konjungsi', hsk: 'HSK 4' },
+          { hanzi: '进一步', pinyin: 'jìnyībù', meaning: 'lebih lanjut / selangkah lebih maju', pos: 'Adverbia', hsk: 'HSK 4' }
+        ]
+      },
+      {
+        id: 'hsk5_2',
+        level: 'HSK 5',
+        topic: 'Situasi Kompleks',
+        zh: '无论遇到多大的困难，他都能保持冷静，并迅速想出解决问题的办法。',
+        pinyin: 'Wúlùn yùdào duō dà de kùnnan, tā dōu néng bǎochí lěngjìng, bìng xùnsù xiǎng chū jiějué wèntí de bànfǎ.',
+        idText: 'Sebesar apa pun kesulitan yang dihadapi, dia selalu mampu tetap tenang dan dengan cepat memikirkan cara untuk menyelesaikan masalah.',
+        altId: 'Apa pun rintangan besar yang ditemui, ia tetap bisa menjaga ketenangan serta segera menemukan solusi.',
+        altZh: '不管碰到多大的难题，他始终能冷静应对，迅速找到解决办法。',
+        hint: 'Perhatikan pola syarat tak bersyarat 无论…都… (apa pun…, tetap…) dan pelengkap arah kiasan 想出 (memikirkan hingga muncul ide).',
+        alignment: [
+          { zh: '无论遇到', pinyin: 'wúlùn yùdào', id: 'Apa pun yang dihadapi / ditemui', role: 'Konjungsi + Verba' },
+          { zh: '多大的困难', pinyin: 'duō dà de kùnnan', id: 'sebesar apa pun kesulitannya', role: 'Objek dengan Kata Tanya' },
+          { zh: '他都能', pinyin: 'tā dōu néng', id: 'dia tetap mampu', role: 'Subjek + 都 + Modal' },
+          { zh: '保持冷静', pinyin: 'bǎochí lěngjìng', id: 'menjaga ketenangan / tetap tenang', role: 'Predikat + Objek' },
+          { zh: '并迅速想出', pinyin: 'bìng xùnsù xiǎng chū', id: 'dan dengan cepat menemukan (memikirkan)', role: 'Konjungsi 并 + Pelengkap 出' },
+          { zh: '解决问题的办法', pinyin: 'jiějué wèntí de bànfǎ', id: 'cara menyelesaikan masalah', role: 'Frasa Nominal + 的' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Pola Syarat Universal 无论 (wúlùn) … 都 (dōu) …',
+            mandarinRule: '无论 selalu diikuti kata tanya (如 多大, 什么, 怎么) atau pilihan A还是B, lalu dikunci dengan 都 sebelum predikat klausa utama untuk menyatakan hasil yang tidak berubah.',
+            indoRule: 'Diterjemahkan dengan pola "Sebesar apa pun… / Bagaimanapun…, [subjek] tetap/selalu…".'
+          },
+          {
+            title: '2. Pelengkap Arah Figuratif 想出 (xiǎng chū)',
+            mandarinRule: 'Kombinasi 想 (berpikir) + 出 (keluar) bermakna kiasan "berhasil memunculkan ide/solusi dari pikiran".',
+            indoRule: 'Dalam bahasa Indonesia paling alami diterjemahkan sebagai "menemukan / mencetuskan / memikirkan (solusi)".'
+          }
+        ],
+        vocab: [
+          { hanzi: '无论', pinyin: 'wúlùn', meaning: 'bagaimanapun / apa pun / terlepas dari', pos: 'Konjungsi', hsk: 'HSK 4' },
+          { hanzi: '保持', pinyin: 'bǎochí', meaning: 'menjaga / mempertahankan', pos: 'Verba', hsk: 'HSK 4' },
+          { hanzi: '冷静', pinyin: 'lěngjìng', meaning: 'tenang / berkepala dingin', pos: 'Adjektiva', hsk: 'HSK 4' },
+          { hanzi: '迅速', pinyin: 'xùnsù', meaning: 'cepat / sigap / kilat', pos: 'Adjektiva/Adverbia', hsk: 'HSK 5' },
+          { hanzi: '办法', pinyin: 'bànfǎ', meaning: 'cara / metode / jalan keluar', pos: 'Nomina', hsk: 'HSK 4' }
+        ]
+      },
+      {
+        id: 'hsk5_3',
+        level: 'HSK 5',
+        topic: 'Dunia Kerja & Manajemen Proyek',
+        zh: '由于前期调研不够充分，这个项目在实施过程中暴露出了不少隐患。',
+        pinyin: 'Yóuyú qiánqī diàoyán bùgòu chōngfèn, zhège xiàngmù zài shíshī guòchéng zhōng bàolù chūle bùshǎo yǐnhuàn.',
+        idText: 'Dikarenakan riset tahap awal kurang memadai, proyek ini menyingkap cukup banyak potensi bahaya selama proses pelaksanaannya.',
+        altId: 'Lantaran survei pendahuluan belum cukup matang, proyek tersebut memunculkan banyak risiko tersembunyi saat dijalankan.',
+        altZh: '因为前期调查不充分，该项目在执行期间暴露了许多潜在问题。',
+        hint: 'Perhatikan preposisi kausal formal 由于 (dikarenakan), frasa waktu 在…过程中 (dalam proses…), dan kosakata HSK 5 暴露 (terungkap/menyingkap) serta 隐患 (bahaya tersembunyi).',
+        alignment: [
+          { zh: '由于', pinyin: 'yóuyú', id: 'Dikarenakan / Oleh karena', role: 'Konjungsi Kausal Formal' },
+          { zh: '前期调研不够充分', pinyin: 'qiánqī diàoyán bùgòu chōngfèn', id: 'riset tahap awal kurang memadai', role: 'Klausa Sebab' },
+          { zh: '这个项目', pinyin: 'zhège xiàngmù', id: 'proyek ini', role: 'Subjek' },
+          { zh: '在实施过程中', pinyin: 'zài shíshī guòchéng zhōng', id: 'dalam proses pelaksanaan', role: 'Keterangan Waktu/Situasi' },
+          { zh: '暴露出了', pinyin: 'bàolù chūle', id: 'menyingkap / memperlihatkan', role: 'Predikat + Pelengkap 出 + 了' },
+          { zh: '不少隐患', pinyin: 'bùshǎo yǐnhuàn', id: 'cukup banyak potensi bahaya', role: 'Objek' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Preposisi Kausal Formal 由于 (yóuyú) vs 因为 (yīnwèi)',
+            mandarinRule: '由于 bernuansa lebih formal/tertulis daripada 因为, umumnya diletakkan di awal kalimat dan jarang berpasangan dengan 所以 (lebih sering berpasangan dengan 因此 atau tanpa konjungsi).',
+            indoRule: 'Padanan paling tepat dalam ragam formal Indonesia adalah "Dikarenakan / Oleh sebab / Lantaran".'
+          },
+          {
+            title: '2. Bingkai Waktu/Proses 在…过程中 (zài … guòchéng zhōng)',
+            mandarinRule: 'Pola 在 + [Verba/Nomina Aktivitas] + 过程中 menyatakan peristiwa yang berlangsung selama durasi proses tertentu.',
+            indoRule: 'Diterjemahkan menjadi "selama proses [pelaksanaan] / ketika sedang [dijalankan]".'
+          }
+        ],
+        vocab: [
+          { hanzi: '由于', pinyin: 'yóuyú', meaning: 'dikarenakan / oleh karena', pos: 'Preposisi/Konjungsi', hsk: 'HSK 4' },
+          { hanzi: '调研', pinyin: 'diàoyán', meaning: 'riset dan survei / investigasi', pos: 'Verba/Nomina', hsk: 'HSK 5' },
+          { hanzi: '充分', pinyin: 'chōngfèn', meaning: 'memadai / cukup / penuh', pos: 'Adjektiva', hsk: 'HSK 5' },
+          { hanzi: '实施', pinyin: 'shíshī', meaning: 'melaksanakan / mengimplementasikan', pos: 'Verba', hsk: 'HSK 5' },
+          { hanzi: '暴露', pinyin: 'bàolù', meaning: 'terungkap / menyingkap / terekspos', pos: 'Verba', hsk: 'HSK 5' },
+          { hanzi: '隐患', pinyin: 'yǐnhuàn', meaning: 'potensi bahaya / risiko tersembunyi', pos: 'Nomina', hsk: 'HSK 5' }
+        ]
+      },
+      {
+        id: 'hsk5_4',
+        level: 'HSK 5',
+        topic: 'Ekonomi & Keputusan Bisnis',
+        zh: '面对激烈的市场竞争，企业只有不断创新，才能立于不败之地。',
+        pinyin: 'Miànduì jīliè de shìchǎng jìngzhēng, qǐyè zhǐyǒu bùduàn chuàngxīn, cái néng lìyú bùbài zhī dì.',
+        idText: 'Menghadapi persaingan pasar yang sengit, perusahaan hanya dengan terus berinovasi barulah dapat bertahan dalam posisi yang tak terkalahkan.',
+        altId: 'Di tengah kompetisi pasar yang ketat, perusahaan hanya bisa unggul jika terus melakukan inovasi.',
+        altZh: '在激烈的市场竞争中，企业唯有持续创新，方能保持优势。',
+        hint: 'Perhatikan syarat mutlak 只有…才… (hanya dengan…, barulah…) dan ungkapan idiomatis HSK 5 立于不败之地 (berada di posisi tak terkalahkan).',
+        alignment: [
+          { zh: '面对激烈的市场竞争', pinyin: 'miànduì jīliè de shìchǎng jìngzhēng', id: 'Menghadapi persaingan pasar yang sengit', role: 'Klausa Konteks' },
+          { zh: '企业', pinyin: 'qǐyè', id: 'perusahaan', role: 'Subjek' },
+          { zh: '只有不断创新', pinyin: 'zhǐyǒu bùduàn chuàngxīn', id: 'hanya dengan terus berinovasi', role: 'Syarat Mutlak 只有' },
+          { zh: '才能', pinyin: 'cái néng', id: 'barulah dapat / baru bisa', role: 'Adverbia 才 + Modal' },
+          { zh: '立于不败之地', pinyin: 'lìyú bùbài zhī dì', id: 'berada di posisi tak terkalahkan', role: 'Idiom Predikat' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Syarat Mutlak 只有 (zhǐyǒu) … 才 (cái) … vs Syarat Cukup 只要…就…',
+            mandarinRule: '只有…才… menandakan satu-satunya syarat mutlak agar hasil tercapai (tanpa syarat itu, hasil mustahil terwujud). Adverbia 才 diletakkan sebelum predikat klausa kedua.',
+            indoRule: 'Diterjemahkan menjadi "Hanya dengan / Hanya jika…, barulah…".',
+            bridgeTip: 'Bandingkan: 只要…就… (Asalkan… maka…, cukup satu cara ini) vs 只有…才… (Hanya jika… barulah…, tidak ada cara lain).'
+          },
+          {
+            title: '2. Idiom Klasik dalam Teks Bisnis (立于不败之地)',
+            mandarinRule: 'Ungkapan 6 karakter ini mengandung partikel klasik 于 (di/pada) dan 之 (yang/nya), secara harfiah berarti "berdiri di tanah yang tidak terkalahkan".',
+            indoRule: 'Diterjemahkan secara idiomatis menjadi "bertahan unggul / berada pada posisi yang tak terkalahkan".'
+          }
+        ],
+        vocab: [
+          { hanzi: '面对', pinyin: 'miànduì', meaning: 'menghadapi', pos: 'Verba', hsk: 'HSK 5' },
+          { hanzi: '激烈', pinyin: 'jīliè', meaning: 'sengit / ketat / intens', pos: 'Adjektiva', hsk: 'HSK 5' },
+          { hanzi: '竞争', pinyin: 'jìngzhēng', meaning: 'persaingan / bersaing', pos: 'Nomina/Verba', hsk: 'HSK 4' },
+          { hanzi: '企业', pinyin: 'qǐyè', meaning: 'perusahaan / korporasi', pos: 'Nomina', hsk: 'HSK 5' },
+          { hanzi: '创新', pinyin: 'chuàngxīn', meaning: 'berinovasi / inovasi', pos: 'Verba/Nomina', hsk: 'HSK 5' },
+          { hanzi: '立于不败之地', pinyin: 'lìyú bùbài zhī dì', meaning: 'berada di posisi tak terkalahkan', pos: 'Idiom', hsk: 'HSK 5' }
+        ]
+      },
+      {
+        id: 'hsk5_5',
+        level: 'HSK 5',
+        topic: 'Pengembangan Diri & Sosial',
+        zh: '即使遭到别人的误解，他也从来不急于辩解，而是用实际行动证明自己。',
+        pinyin: 'Jíshǐ zāodào biérén de wùjiě, tā yě cónglái bù jíyú biànjiě, érshì yòng shíjì xíngdòng zhèngmíng zìjǐ.',
+        idText: 'Meskipun mengalami kesalahpahaman dari orang lain, dia tidak pernah terburu-buru membela diri, melainkan membuktikan dirinya dengan tindakan nyata.',
+        altId: 'Sekalipun disalahpahami orang lain, ia tak pernah buru-buru mencari pembenaran, tetapi membuktikannya lewat aksi nyata.',
+        altZh: '哪怕被他人误会了，他也从不急着解释，而是拿实际行动说话。',
+        hint: 'Perhatikan konjungsi pengandaian 即使…也… (sekalipun…, tetap…) dan pola penyangkalan korektif 不是/不…而是… (bukan…, melainkan…).',
+        alignment: [
+          { zh: '即使遭到', pinyin: 'jíshǐ zāodào', id: 'Meskipun / Sekalipun mengalami', role: 'Konjungsi Hipotetis + Verba' },
+          { zh: '别人的误解', pinyin: 'biérén de wùjiě', id: 'kesalahpahaman orang lain', role: 'Objek' },
+          { zh: '他也从来不', pinyin: 'tā yě cónglái bù', id: 'dia tetap tidak pernah', role: 'Subjek + 也 + Negasi' },
+          { zh: '急于辩解', pinyin: 'jíyú biànjiě', id: 'terburu-buru membela diri', role: 'Verba + Objek' },
+          { zh: '而是', pinyin: 'érshì', id: 'melainkan / tetapi', role: 'Konjungsi Korektif' },
+          { zh: '用实际行动证明自己', pinyin: 'yòng shíjì xíngdòng zhèngmíng zìjǐ', id: 'membuktikan diri dengan tindakan nyata', role: 'Preposisi 用 + Predikat' }
+        ],
+        grammarPoints: [
+          {
+            title: '1. Konjungsi 即使 (jíshǐ) … 也 (yě) … vs 虽然…但是…',
+            mandarinRule: '即使 memperkenalkan kondisi ekstrem atau pengandaian (belum tentu terjadi), dan 也 diletakkan sebelum predikat klausa kedua untuk menyatakan keteguhan sikap.',
+            indoRule: 'Diterjemahkan dengan "Sekalipun / Meskipun…, [subjek] tetap…".'
+          },
+          {
+            title: '2. Pola Korektif 不…而是… (érshì)',
+            mandarinRule: 'Klausa pertama menyangkal tindakan tertentu (不急于辩解), lalu 而是 memperkenalkan tindakan alternatif yang sebenarnya dilakukan.',
+            indoRule: 'Sejajar dengan struktur "tidak [A], melainkan [B]".'
+          }
+        ],
+        vocab: [
+          { hanzi: '即使', pinyin: 'jíshǐ', meaning: 'sekalipun / meskipun', pos: 'Konjungsi', hsk: 'HSK 4' },
+          { hanzi: '遭到', pinyin: 'zāodào', meaning: 'mengalami / tertimpa (hal negatif)', pos: 'Verba', hsk: 'HSK 5' },
+          { hanzi: '误解', pinyin: 'wùjiě', meaning: 'kesalahpahaman / salah paham', pos: 'Nomina/Verba', hsk: 'HSK 4' },
+          { hanzi: '辩解', pinyin: 'biànjiě', meaning: 'membela diri / berdalih / mengklarifikasi', pos: 'Verba', hsk: 'HSK 5' },
+          { hanzi: '而是', pinyin: 'érshì', meaning: 'melainkan / sebaliknya', pos: 'Konjungsi', hsk: 'HSK 4' },
+          { hanzi: '证明', pinyin: 'zhèngmíng', meaning: 'membuktikan / bukti', pos: 'Verba/Nomina', hsk: 'HSK 4' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      direction: 'zh-id', // 'zh-id' (Mandarin -> Indo) or 'id-zh' (Indo -> Mandarin)
+      level: 'Semua (HSK 4–5)',
+      topic: 'Semua',
+      speechRate: 1.0,
+      showPinyin: true,
+      autoTTS: false,
+      topBarHidden: false,
+      sidebarHidden: false,
+      currentQuestion: BUILTIN_QUESTIONS[0],
+      currentSourceType: 'Bank Soal',
+      questionIndex: 0,
+      lastEvaluation: null,
+      savedVocab: [],
+      history: [],
+      scores: []
+    };
+
+    // =========================================================================
+    // 3. INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromStorage();
+      applyThemeFromStorage();
+      updateDirectionButtonsUI();
+      updateSpeechRateUI();
+      renderSidebarLists();
+      updateStatsUI();
+
+      // Responsive default: collapse sidebar on mobile screens initially
+      if (window.innerWidth < 1024) {
+        state.sidebarHidden = true;
+        applyBarVisibility();
+      }
+
+      loadQuestion(state.currentQuestion, 'Bank Soal');
+
+      // Keyboard shortcut Ctrl+Enter / Cmd+Enter to submit
+      const textarea = document.getElementById('user-answer');
+      textarea.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          evaluateTranslation();
+        }
+      });
+    });
+
+    function loadFromStorage() {
+      try {
+        const vocab = localStorage.getItem('hq_saved_vocab');
+        const history = localStorage.getItem('hq_history');
+        const scores = localStorage.getItem('hq_scores');
+        if (vocab) state.savedVocab = JSON.parse(vocab);
+        if (history) state.history = JSON.parse(history);
+        if (scores) state.scores = JSON.parse(scores);
+      } catch (e) {
+        console.warn('Gagal memuat localStorage:', e);
+      }
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem('hq_saved_vocab', JSON.stringify(state.savedVocab));
+        localStorage.setItem('hq_history', JSON.stringify(state.history.slice(0, 30)));
+        localStorage.setItem('hq_scores', JSON.stringify(state.scores.slice(-50)));
+      } catch (e) {
+        console.warn('Gagal menyimpan localStorage:', e);
+      }
+    }
+
+    function applyThemeFromStorage() {
+      const savedTheme = localStorage.getItem('hq_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('hq_theme', isDark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // 4. COLLAPSIBLE / HIDEABLE BARS LOGIC (TOP BAR, SIDEBAR, ZEN MODE)
+    // =========================================================================
+    function applyBarVisibility() {
+      const topBar = document.getElementById('top-bar');
+      const sidebar = document.getElementById('left-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const floating = document.getElementById('floating-controls');
+      const compactStrip = document.getElementById('compact-status-strip');
+
+      // Top Bar visibility
+      if (state.topBarHidden) {
+        topBar.style.maxHeight = '0px';
+        topBar.style.opacity = '0';
+        topBar.style.borderBottomWidth = '0px';
+        compactStrip.classList.remove('hidden');
+        compactStrip.classList.add('flex');
+      } else {
+        topBar.style.maxHeight = '80px';
+        topBar.style.opacity = '1';
+        topBar.style.borderBottomWidth = '1px';
+        compactStrip.classList.add('hidden');
+        compactStrip.classList.remove('flex');
+      }
+
+      // Sidebar visibility
+      if (state.sidebarHidden) {
+        sidebar.classList.add('-translate-x-full', 'lg:w-0', 'lg:border-r-0', 'lg:opacity-0');
+        sidebar.classList.remove('translate-x-0', 'lg:w-80', 'lg:opacity-100');
+        backdrop.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('-translate-x-full', 'lg:w-0', 'lg:border-r-0', 'lg:opacity-0');
+        sidebar.classList.add('translate-x-0', 'lg:w-80', 'lg:opacity-100');
+        if (window.innerWidth < 1024) {
+          backdrop.classList.remove('hidden');
+        }
+      }
+
+      // Floating restore button visibility when either bar is hidden
+      if (state.topBarHidden || state.sidebarHidden) {
+        floating.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+        floating.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        floating.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+        floating.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    }
+
+    function hideTopBar() {
+      state.topBarHidden = true;
+      applyBarVisibility();
+      showToast('Bilah atas disembunyikan. Klik "Tampilkan Bar" di pojok kanan atas untuk memunculkannya kembali.');
+    }
+
+    function toggleSidebar() {
+      state.sidebarHidden = !state.sidebarHidden;
+      applyBarVisibility();
+    }
+
+    function toggleZenMode() {
+      const enteringZen = !(state.topBarHidden && state.sidebarHidden);
+      state.topBarHidden = enteringZen;
+      state.sidebarHidden = enteringZen;
+      applyBarVisibility();
+      if (enteringZen) {
+        showToast('Mode Fokus Penuh (Zen) aktif. Semua bar disembunyikan.');
+      }
+    }
+
+    function restoreBars() {
+      state.topBarHidden = false;
+      state.sidebarHidden = false;
+      applyBarVisibility();
+    }
+
+    function switchSidebarTab(tabName) {
+      ['settings', 'vocab', 'history'].forEach((t) => {
+        const panel = document.getElementById(`sidebar-tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-slate-900', 'dark:text-white');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-slate-900', 'dark:text-white');
+          btn.classList.add('text-slate-600', 'dark:text-slate-400');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. QUESTION & DIRECTION MANAGEMENT
+    // =========================================================================
+    function setDirection(dir) {
+      state.direction = dir;
+      updateDirectionButtonsUI();
+      loadQuestion(state.currentQuestion, state.currentSourceType);
+    }
+
+    function updateDirectionButtonsUI() {
+      const btnZhId = document.getElementById('btn-dir-zh-id');
+      const btnIdZh = document.getElementById('btn-dir-id-zh');
+      const activeClasses = ['bg-white', 'dark:bg-slate-700', 'text-brand-600', 'dark:text-brand-300', 'shadow-xs'];
+      const inactiveClasses = ['text-slate-600', 'dark:text-slate-400'];
+
+      if (state.direction === 'zh-id') {
+        btnZhId.classList.add(...activeClasses);
+        btnZhId.classList.remove(...inactiveClasses);
+        btnIdZh.classList.remove(...activeClasses);
+        btnIdZh.classList.add(...inactiveClasses);
+      } else {
+        btnIdZh.classList.add(...activeClasses);
+        btnIdZh.classList.remove(...inactiveClasses);
+        btnZhId.classList.remove(...activeClasses);
+        btnZhId.classList.add(...inactiveClasses);
+      }
+    }
+
+    function onFilterChange() {
+      state.level = document.getElementById('select-level').value;
+      state.topic = document.getElementById('select-topic').value;
+      document.getElementById('compact-level-label').textContent = state.level;
+      nextQuestion();
+    }
+
+    function setSpeechRate(rate) {
+      state.speechRate = rate;
+      updateSpeechRateUI();
+      showToast(`Kecepatan suara diatur ke ${rate}x`);
+    }
+
+    function cycleSpeechRate() {
+      const nextRate = state.speechRate === 1.0 ? 0.75 : 1.0;
+      setSpeechRate(nextRate);
+    }
+
+    function updateSpeechRateUI() {
+      const btn075 = document.getElementById('btn-rate-075');
+      const btn100 = document.getElementById('btn-rate-100');
+      const cardBtn = document.getElementById('btn-card-rate');
+
+      if (btn075 && btn100) {
+        if (state.speechRate === 0.75) {
+          btn075.className = 'px-2 py-1 rounded-md transition bg-brand-600 text-white shadow-2xs';
+          btn100.className = 'px-2 py-1 rounded-md transition text-slate-600 dark:text-slate-400';
+        } else {
+          btn100.className = 'px-2 py-1 rounded-md transition bg-brand-600 text-white shadow-2xs';
+          btn075.className = 'px-2 py-1 rounded-md transition text-slate-600 dark:text-slate-400';
+        }
+      }
+      if (cardBtn) {
+        cardBtn.textContent = `${state.speechRate}x`;
+      }
+    }
+
+    function togglePinyinVisibility() {
+      state.showPinyin = document.getElementById('toggle-pinyin').checked;
+      const pinyinEl = document.getElementById('question-pinyin');
+      if (state.direction === 'zh-id' && state.showPinyin) {
+        pinyinEl.classList.remove('hidden');
+      } else {
+        pinyinEl.classList.add('hidden');
+      }
+    }
+
+    function loadQuestion(q, sourceLabel = 'Bank Soal') {
+      state.currentQuestion = q;
+      state.currentSourceType = sourceLabel;
+      state.lastEvaluation = null;
+
+      // Reset UI
+      document.getElementById('user-answer').value = '';
+      document.getElementById('result-panel').classList.add('hidden');
+      document.getElementById('question-hint-box').classList.add('hidden');
+
+      const isZhToId = state.direction === 'zh-id';
+      document.getElementById('badge-direction').textContent = isZhToId ? 'Mandarin → Indonesia' : 'Indonesia → Mandarin';
+      document.getElementById('compact-dir-label').textContent = isZhToId ? 'Mandarin → Indonesia' : 'Indonesia → Mandarin';
+      document.getElementById('badge-level').textContent = q.level || state.level;
+      document.getElementById('compact-level-label').textContent = q.level || state.level;
+      document.getElementById('badge-topic').textContent = q.topic || state.topic;
+      document.getElementById('badge-source').textContent = sourceLabel;
+
+      const qTextEl = document.getElementById('question-text');
+      const qPinyinEl = document.getElementById('question-pinyin');
+      const inputLabel = document.getElementById('input-label');
+      const textarea = document.getElementById('user-answer');
+
+      if (isZhToId) {
+        qTextEl.textContent = q.zh;
+        qPinyinEl.textContent = q.pinyin;
+        if (state.showPinyin) {
+          qPinyinEl.classList.remove('hidden');
+        } else {
+          qPinyinEl.classList.add('hidden');
+        }
+        inputLabel.textContent = 'Tulis terjemahan Bahasa Indonesia Anda:';
+        textarea.placeholder = 'Contoh: Saya kemarin membeli buku di toko buku... (Ctrl+Enter untuk periksa)';
+      } else {
+        qTextEl.textContent = q.idText;
+        qPinyinEl.classList.add('hidden');
+        inputLabel.textContent = 'Tulis terjemahan Bahasa Mandarin Anda (Hanzi atau Pinyin):';
+        textarea.placeholder = 'Ketik Hanzi (misal: 我昨天...) atau Pinyin bernada/biasa... (Ctrl+Enter untuk periksa)';
+      }
+
+      document.getElementById('question-hint-text').textContent = q.hint || 'Perhatikan urutan S + Waktu + Tempat + Predikat + Objek.';
+
+      state.autoTTS = document.getElementById('toggle-autotts').checked;
+      if (isZhToId && state.autoTTS) {
+        speakMandarin(q.zh);
+      }
+    }
+
+    function nextQuestion() {
+      const filtered = BUILTIN_QUESTIONS.filter((item) => {
+        const matchTopic = state.topic === 'Semua' || item.topic === state.topic;
+        const matchLevel = state.level === 'Semua (HSK 4–5)' || item.level === state.level;
+        return matchTopic && matchLevel;
+      });
+      const pool = filtered.length > 0 ? filtered : BUILTIN_QUESTIONS;
+      state.questionIndex = (state.questionIndex + 1) % pool.length;
+      loadQuestion(pool[state.questionIndex], 'Bank Soal');
+    }
+
+    function toggleHint() {
+      const box = document.getElementById('question-hint-box');
+      box.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 6. GEMINI API INTEGRATION (WITH EXPONENTIAL BACKOFF)
+    // =========================================================================
+    async function callGeminiWithBackoff(payload) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const maxRetries = 4;
+      let delay = 1000;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Respons AI kosong');
+          return JSON.parse(text);
+        } catch (err) {
+          if (attempt === maxRetries) {
+            throw err;
+          }
+          await new Promise((res) => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // Generate Unlimited Contextual Practice Questions via Gemini AI
+    async function generateAIQuestion() {
+      const btn = document.getElementById('btn-generate-ai');
+      const loadingPanel = document.getElementById('loading-panel');
+      const loadingText = document.getElementById('loading-text');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      const targetLevel = state.level === 'Semua (HSK 4–5)' ? 'HSK 4 atau HSK 5' : state.level;
+      loadingText.textContent = `AI sedang merancang soal baru (${targetLevel} · ${state.topic})...`;
+      loadingPanel.classList.remove('hidden');
+
+      const selectedTopic = state.topic === 'Semua'
+        ? 'Dunia Kerja, Teknis Operasional, Ekonomi Bisnis, atau Situasi Kompleks'
+        : state.topic;
+
+      const prompt = `Buatkan 1 soal latihan terjemahan bahasa Mandarin dan bahasa Indonesia tingkat menengah-atas yang autentik dan edukatif.
+Tingkat kesulitan: ${targetLevel} (WAJIB menggunakan kosakata dan struktur tata bahasa khas HSK 4 dan HSK 5 seperti konjungsi korelatif 既然…就…, 不仅…反而…, 无论…都…, 即使…也…, 只有…才…, konstruksi 把/被, atau pelengkap hasil/arah kompleks).
+Topik: ${selectedTopic}
+
+Pastikan kalimat Mandarin menggunakan Hanzi Sederhana (Simplified Chinese) yang natural beserta Pinyin bernada lengkap, serta padanan bahasa Indonesia baku/profesional yang alami.
+Sertakan pemetaan struktur kalimat (alignment) antara potongan frasa Mandarin dan padanan Indonesianya, penjelasan tata bahasa komparatif (Mandarin vs Indonesia), serta rincian kosakata penting lengkap dengan label level HSK 4 atau HSK 5.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              level: { type: "STRING", description: "HSK 4 atau HSK 5" },
+              zh: { type: "STRING", description: "Kalimat Mandarin dalam Hanzi Sederhana tingkat HSK 4-5" },
+              pinyin: { type: "STRING", description: "Pinyin lengkap dengan tanda nada" },
+              idText: { type: "STRING", description: "Terjemahan Bahasa Indonesia baku dan alami" },
+              altId: { type: "STRING", description: "Alternatif terjemahan Indonesia alami lainnya" },
+              altZh: { type: "STRING", description: "Alternatif kalimat Mandarin alami lainnya" },
+              hint: { type: "STRING", description: "Petunjuk singkat pola tata bahasa HSK 4-5 untuk membantu siswa" },
+              alignment: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    zh: { type: "STRING" },
+                    pinyin: { type: "STRING" },
+                    id: { type: "STRING" },
+                    role: { type: "STRING", description: "Peran sintaksis misal Konjungsi, Subjek, Frasa Preposisi, Predikat + Pelengkap Hasil, Objek" }
+                  },
+                  required: ["zh", "pinyin", "id", "role"]
+                }
+              },
+              grammarPoints: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    title: { type: "STRING" },
+                    mandarinRule: { type: "STRING" },
+                    indoRule: { type: "STRING" },
+                    bridgeTip: { type: "STRING" }
+                  },
+                  required: ["title", "mandarinRule", "indoRule"]
+                }
+              },
+              vocab: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    hanzi: { type: "STRING" },
+                    pinyin: { type: "STRING" },
+                    meaning: { type: "STRING" },
+                    pos: { type: "STRING" },
+                    hsk: { type: "STRING", description: "HSK 4 atau HSK 5" }
+                  },
+                  required: ["hanzi", "pinyin", "meaning", "pos", "hsk"]
+                }
+              }
+            },
+            required: ["level", "zh", "pinyin", "idText", "altId", "altZh", "hint", "alignment", "grammarPoints", "vocab"]
+          }
+        }
+      };
+
+      try {
+        const aiQ = await callGeminiWithBackoff(payload);
+        aiQ.id = 'ai_' + Date.now();
+        aiQ.level = aiQ.level || (state.level === 'HSK 5' ? 'HSK 5' : 'HSK 4');
+        aiQ.topic = selectedTopic;
+        loadQuestion(aiQ, 'Soal AI');
+        showToast(`Soal AI baru (${aiQ.level}) berhasil dibuat!`);
+      } catch (err) {
+        showToast('Gagal terhubung ke AI, menampilkan soal dari Bank Soal HSK 4–5.');
+        nextQuestion();
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        loadingPanel.classList.add('hidden');
+      }
+    }
+
+    // Evaluate User Translation & Provide Deep Comparative Grammar Analysis
+    async function evaluateTranslation() {
+      const userAnswer = document.getElementById('user-answer').value.trim();
+      if (!userAnswer) {
+        showToast('Silakan ketik terjemahan Anda terlebih dahulu, atau klik "Lihat Pembahasan Langsung".');
+        document.getElementById('user-answer').focus();
+        return;
+      }
+
+      const q = state.currentQuestion;
+      const isZhToId = state.direction === 'zh-id';
+      const sourceText = isZhToId ? `${q.zh} (${q.pinyin})` : q.idText;
+      const referenceTarget = isZhToId ? q.idText : `${q.zh} (${q.pinyin})`;
+
+      const submitBtn = document.getElementById('btn-submit');
+      const loadingPanel = document.getElementById('loading-panel');
+      const loadingText = document.getElementById('loading-text');
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-60');
+      loadingText.textContent = 'AI sedang menilai jawaban Anda dan menyusun jembatan grammar Mandarin ↔ Indonesia...';
+      loadingPanel.classList.remove('hidden');
+      const systemInstruction = `Anda adalah guru ahli bahasa Mandarin dan bahasa Indonesia tingkat menengah-atas (HSK 4–5) yang ramah, teliti, dan sangat mahir menjelaskan perbandingan tata bahasa (grammar komparatif) antara bahasa Mandarin dan bahasa Indonesia.
+Tugas Anda:
+1. Menilai terjemahan siswa secara objektif (skor 0-100). Jika arahnya Indonesia -> Mandarin dan siswa menjawab dengan Pinyin yang benar tanpa Hanzi, tetap berikan apresiasi tinggi (misal 85-95) sambil menampilkan Hanzi yang tepat.
+2. Memberikan umpan balik spesifik atas ketepatan diksi tingkat menengah-atas, nuansa konjungsi majemuk, dan struktur kalimat siswa.
+3. Menyajikan perbandingan grammar kedua bahasa yang menghubungkan struktur kalimat soal dan terjemahannya (konjungsi korelatif 既然…就…/不仅…反而…/无论…都…/即使…也…/只有…才…, konstruksi 把/被, pelengkap hasil/arah, frasa preposisi) agar siswa memahami logika sintaksis kedua bahasa.`;
+
+      const prompt = `Arah Latihan: ${isZhToId ? 'Mandarin ke Bahasa Indonesia' : 'Bahasa Indonesia ke Mandarin'}
+Level Soal: ${q.level || 'HSK 4-5'}
+Kalimat Soal: ${sourceText}
+Referensi Terjemahan: ${referenceTarget}
+Jawaban Siswa: "${userAnswer}"
+
+Evaluasi jawaban siswa dan berikan analisis grammar komparatif Mandarin ↔ Indonesia secara mendalam dalam Bahasa Indonesia.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              score: { type: "INTEGER", description: "Skor akurasi 0 sampai 100" },
+              verdict: { type: "STRING", description: "Judul penilaian singkat misal 'Sangat Tepat!', 'Hampir Sempurna', 'Perlu Perbaikan Struktur'" },
+              feedback: { type: "STRING", description: "Komentar spesifik mengenai jawaban siswa" },
+              refMainText: { type: "STRING", description: "Terjemahan target utama (Hanzi jika ID->ZH, Indonesia jika ZH->ID)" },
+              refMainPinyin: { type: "STRING", description: "Pinyin dari kalimat Mandarin (kosongkan jika target Indonesia)" },
+              refAltText: { type: "STRING", description: "Alternatif terjemahan alami lainnya" },
+              refAltNote: { type: "STRING", description: "Catatan nuansa penggunaan alternatif tersebut" },
+              alignment: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    zh: { type: "STRING" },
+                    pinyin: { type: "STRING" },
+                    id: { type: "STRING" },
+                    role: { type: "STRING" }
+                  },
+                  required: ["zh", "pinyin", "id", "role"]
+                }
+              },
+              grammarPoints: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    title: { type: "STRING" },
+                    mandarinRule: { type: "STRING" },
+                    indoRule: { type: "STRING" },
+                    bridgeTip: { type: "STRING" }
+                  },
+                  required: ["title", "mandarinRule", "indoRule"]
+                }
+              },
+              vocab: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    hanzi: { type: "STRING" },
+                    pinyin: { type: "STRING" },
+                    meaning: { type: "STRING" },
+                    pos: { type: "STRING" },
+                    hsk: { type: "STRING", description: "HSK 4 atau HSK 5" }
+                  },
+                  required: ["hanzi", "pinyin", "meaning", "pos", "hsk"]
+                }
+              }
+            },
+            required: ["score", "verdict", "feedback", "refMainText", "refAltText", "refAltNote", "alignment", "grammarPoints", "vocab"]
+          }
+        }
+      };
+
+      try {
+        const evalResult = await callGeminiWithBackoff(payload);
+        renderEvaluationResult(evalResult, userAnswer);
+        recordHistory(q, userAnswer, evalResult.score);
+      } catch (err) {
+        // Graceful offline fallback using built-in question metadata
+        const fallback = buildOfflineFallbackEvaluation(q, userAnswer);
+        renderEvaluationResult(fallback, userAnswer);
+        recordHistory(q, userAnswer, fallback.score);
+        showToast('Menampilkan pembahasan terstruktur bawaan.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-60');
+        loadingPanel.classList.add('hidden');
+      }
+    }
+
+    function revealInstantExplanation() {
+      const q = state.currentQuestion;
+      const isZhToId = state.direction === 'zh-id';
+      const data = {
+        score: null,
+        verdict: 'Pembahasan & Struktur Kalimat',
+        feedback: 'Pelajari pemetaan frasa dan perbandingan tata bahasa di bawah ini sebelum mencoba soal berikutnya.',
+        refMainText: isZhToId ? q.idText : q.zh,
+        refMainPinyin: isZhToId ? '' : q.pinyin,
+        refAltText: isZhToId ? (q.altId || q.idText) : (q.altZh || q.zh),
+        refAltNote: 'Variasi ungkapan alami dalam konteks percakapan sehari-hari.',
+        alignment: q.alignment || [],
+        grammarPoints: q.grammarPoints || [],
+        vocab: q.vocab || []
+      };
+      renderEvaluationResult(data, null);
+    }
+
+    function buildOfflineFallbackEvaluation(q, userAnswer) {
+      const isZhToId = state.direction === 'zh-id';
+      const target = isZhToId ? q.idText : q.zh;
+      const normUser = userAnswer.toLowerCase().replace(/[.,!?。，！？\s]/g, '');
+      const normTarget = target.toLowerCase().replace(/[.,!?。，！？\s]/g, '');
+      const isExact = normUser === normTarget;
+
+      return {
+        score: isExact ? 100 : 80,
+        verdict: isExact ? 'Tepat Sekali!' : 'Bagus! Bandingkan dengan Referensi',
+        feedback: `Jawaban Anda: "${userAnswer}". Perhatikan perbandingan urutan struktur kalimat dan penggunaan partikel pada penjelasan di bawah ini.`,
+        refMainText: isZhToId ? q.idText : q.zh,
+        refMainPinyin: isZhToId ? '' : q.pinyin,
+        refAltText: isZhToId ? (q.altId || q.idText) : (q.altZh || q.zh),
+        refAltNote: 'Alternatif terjemahan alami.',
+        alignment: q.alignment || [],
+        grammarPoints: q.grammarPoints || [],
+        vocab: q.vocab || []
+      };
+    }
+
+    // =========================================================================
+    // 7. RENDERING RESULTS, COMPARATIVE GRAMMAR & VOCABULARY
+    // =========================================================================
+    function renderEvaluationResult(data, userAnswer) {
+      state.lastEvaluation = data;
+      const panel = document.getElementById('result-panel');
+      panel.classList.remove('hidden');
+
+      // Score Badge Styling
+      const scoreBadge = document.getElementById('score-badge');
+      const scoreVal = document.getElementById('score-value');
+      if (data.score === null || data.score === undefined) {
+        scoreVal.textContent = '📖';
+        scoreBadge.className = 'w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 flex flex-col items-center justify-center shrink-0';
+        scoreVal.className = 'text-2xl font-extrabold text-amber-600 dark:text-amber-400';
+      } else {
+        scoreVal.textContent = data.score;
+        if (data.score >= 80) {
+          scoreBadge.className = 'w-16 h-16 rounded-2xl bg-jade-50 dark:bg-jade-950/60 border border-jade-200 dark:border-jade-800 flex flex-col items-center justify-center shrink-0';
+          scoreVal.className = 'text-xl font-extrabold text-jade-600 dark:text-jade-400';
+        } else if (data.score >= 60) {
+          scoreBadge.className = 'w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 flex flex-col items-center justify-center shrink-0';
+          scoreVal.className = 'text-xl font-extrabold text-amber-600 dark:text-amber-400';
+        } else {
+          scoreBadge.className = 'w-16 h-16 rounded-2xl bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 flex flex-col items-center justify-center shrink-0';
+          scoreVal.className = 'text-xl font-extrabold text-brand-600 dark:text-brand-400';
+        }
+      }
+
+      document.getElementById('score-verdict').textContent = data.verdict;
+      document.getElementById('score-feedback').textContent = data.feedback;
+
+      // Reference Translations
+      document.getElementById('ref-main-text').textContent = data.refMainText;
+      const refPinyinEl = document.getElementById('ref-main-pinyin');
+      if (data.refMainPinyin) {
+        refPinyinEl.textContent = data.refMainPinyin;
+        refPinyinEl.classList.remove('hidden');
+      } else {
+        refPinyinEl.classList.add('hidden');
+      }
+      document.getElementById('ref-alt-text').textContent = data.refAltText;
+      document.getElementById('ref-alt-note').textContent = data.refAltNote || '';
+
+      // Sentence Alignment Grid
+      const alignGrid = document.getElementById('grammar-alignment-grid');
+      alignGrid.innerHTML = '';
+      (data.alignment || []).forEach((chunk) => {
+        const card = document.createElement('div');
+        card.className = 'px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 shadow-2xs flex flex-col gap-0.5 min-w-[120px]';
+        card.innerHTML = `
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${escapeHTML(chunk.role)}</span>
+          <span class="text-base font-bold text-slate-900 dark:text-white hanzi-text">${escapeHTML(chunk.zh)}</span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(chunk.pinyin)}</span>
+          <div class="mt-1 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-jade-700 dark:text-jade-400">
+            ${escapeHTML(chunk.id)}
+          </div>
+        `;
+        alignGrid.appendChild(card);
+      });
+
+      // Comparative Grammar Points
+      const grammarList = document.getElementById('grammar-points-list');
+      grammarList.innerHTML = '';
+      (data.grammarPoints || []).forEach((gp) => {
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-2.5';
+        item.innerHTML = `
+          <div class="font-bold text-sm text-slate-900 dark:text-white">${escapeHTML(gp.title)}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+            <div class="p-3 rounded-xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-200/60 dark:border-brand-800/40">
+              <div class="font-bold text-brand-800 dark:text-brand-300 mb-1 flex items-center gap-1">
+                <span class="hanzi-text">中</span> Pola Mandarin:
+              </div>
+              <p class="text-slate-700 dark:text-slate-300">${escapeHTML(gp.mandarinRule)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-jade-50/70 dark:bg-jade-950/30 border border-jade-200/60 dark:border-jade-800/40">
+              <div class="font-bold text-jade-800 dark:text-jade-300 mb-1 flex items-center gap-1">
+                <span>ID</span> Padanan Indonesia:
+              </div>
+              <p class="text-slate-700 dark:text-slate-300">${escapeHTML(gp.indoRule)}</p>
+            </div>
+          </div>
+          ${gp.bridgeTip ? `
+            <div class="text-xs text-amber-800 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/30 px-3 py-2 rounded-xl border border-amber-200/60 dark:border-amber-800/40">
+              <strong>🌉 Tips Jembatan:</strong> ${escapeHTML(gp.bridgeTip)}
+            </div>
+          ` : ''}
+        `;
+        grammarList.appendChild(item);
+      });
+
+      // Vocabulary Breakdown Grid
+      const vocabGrid = document.getElementById('vocab-breakdown-grid');
+      vocabGrid.innerHTML = '';
+      (data.vocab || []).forEach((v) => {
+        const isSaved = state.savedVocab.some((sv) => sv.hanzi === v.hanzi);
+        const hskTag = v.hsk ? `<span class="inline-block text-[10px] px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-semibold">${escapeHTML(v.hsk)}</span>` : '';
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex items-start justify-between gap-2';
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-lg font-bold text-slate-900 dark:text-white hanzi-text">${escapeHTML(v.hanzi)}</span>
+              <span class="text-xs font-medium text-brand-600 dark:text-brand-400">${escapeHTML(v.pinyin)}</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeHTML(v.meaning)}</div>
+            <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+              ${hskTag}
+              <span class="inline-block text-[10px] px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-medium">
+                ${escapeHTML(v.pos)}
+              </span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <button onclick="speakMandarin('${escapeAttr(v.hanzi)}')" title="Dengar Pelafalan"
+              class="p-1.5 rounded-lg bg-white dark:bg-slate-700 hover:text-brand-600 text-slate-600 dark:text-slate-200 shadow-2xs transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </button>
+            <button onclick="toggleSaveVocab('${escapeAttr(v.hanzi)}', '${escapeAttr(v.pinyin)}', '${escapeAttr(v.meaning)}', '${escapeAttr(v.pos)}', '${escapeAttr(v.hsk || 'HSK 4')}')"
+              title="${isSaved ? 'Tersimpan' : 'Simpan Kosakata'}"
+              class="p-1.5 rounded-lg bg-white dark:bg-slate-700 ${isSaved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'} shadow-2xs transition">
+              <svg class="w-3.5 h-3.5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+          </div>
+        `;
+        vocabGrid.appendChild(card);
+      });
+
+      // Scroll smoothly to result
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // =========================================================================
+    // 8. TEXT-TO-SPEECH (WEB SPEECH API WITH NATURAL VOICE SELECTION & SPEED)
+    // =========================================================================
+    function speakMandarin(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser Anda tidak mendukung fitur suara (Text-to-Speech).');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = state.speechRate || 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find((v) =>
+        v.lang.includes('zh') && (v.name.includes('Xiaoxiao') || v.name.includes('Ting-Ting') || v.name.includes('Google') || v.name.includes('Female'))
+      ) || voices.find((v) => v.lang.includes('zh-CN') || v.lang.includes('zh'));
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentSource() {
+      const q = state.currentQuestion;
+      if (state.direction === 'zh-id') {
+        speakMandarin(q.zh);
+      } else {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(q.idText);
+        u.lang = 'id-ID';
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function speakTargetMandarin() {
+      const q = state.currentQuestion;
+      const text = (state.direction === 'id-zh' && state.lastEvaluation?.refMainText)
+        ? state.lastEvaluation.refMainText
+        : q.zh;
+      speakMandarin(text);
+    }
+
+    // =========================================================================
+    // 9. VOCABULARY BOOKMARKING & HISTORY
+    // =========================================================================
+    function toggleSaveVocab(hanzi, pinyin, meaning, pos, hsk = 'HSK 4') {
+      const idx = state.savedVocab.findIndex((item) => item.hanzi === hanzi);
+      if (idx >= 0) {
+        state.savedVocab.splice(idx, 1);
+        showToast(`"${hanzi}" dihapus dari daftar kosakata.`);
+      } else {
+        state.savedVocab.unshift({ hanzi, pinyin, meaning, pos, hsk });
+        showToast(`"${hanzi}" (${pinyin}) disimpan ke kosakata!`);
+      }
+      saveToStorage();
+      renderSidebarLists();
+      if (state.lastEvaluation) {
+        renderEvaluationResult(state.lastEvaluation, document.getElementById('user-answer').value);
+      }
+    }
+
+    function clearSavedVocab() {
+      state.savedVocab = [];
+      saveToStorage();
+      renderSidebarLists();
+      showToast('Daftar kosakata tersimpan telah dibersihkan.');
+    }
+
+    function recordHistory(q, userAnswer, score) {
+      state.history.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+        direction: state.direction,
+        zh: q.zh,
+        idText: q.idText,
+        userAnswer,
+        score
+      });
+      if (typeof score === 'number') {
+        state.scores.push(score);
+      }
+      saveToStorage();
+      renderSidebarLists();
+      updateStatsUI();
+    }
+
+    function clearHistory() {
+      state.history = [];
+      state.scores = [];
+      saveToStorage();
+      renderSidebarLists();
+      updateStatsUI();
+      showToast('Riwayat latihan dibersihkan.');
+    }
+
+    function updateStatsUI() {
+      document.getElementById('saved-vocab-count').textContent = state.savedVocab.length;
+      document.getElementById('stat-streak').textContent = state.scores.length;
+      if (state.scores.length > 0) {
+        const avg = Math.round(state.scores.reduce((a, b) => a + b, 0) / state.scores.length);
+        document.getElementById('stat-avg').textContent = `${avg}%`;
+      } else {
+        document.getElementById('stat-avg').textContent = '-';
+      }
+    }
+
+    function renderSidebarLists() {
+      // Saved Vocab
+      const vocabContainer = document.getElementById('vocab-list-container');
+      document.getElementById('saved-vocab-count').textContent = state.savedVocab.length;
+
+      if (state.savedVocab.length === 0) {
+        vocabContainer.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">Belum ada kosakata tersimpan.<br/>Klik ikon bookmark pada bedah kosakata.</div>`;
+      } else {
+        vocabContainer.innerHTML = state.savedVocab.map((v) => `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-sm hanzi-text">${escapeHTML(v.hanzi)}</span>
+                <span class="text-[11px] text-brand-600 dark:text-brand-400">${escapeHTML(v.pinyin)}</span>
+                ${v.hsk ? `<span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-semibold">${escapeHTML(v.hsk)}</span>` : ''}
+              </div>
+              <div class="text-xs text-slate-600 dark:text-slate-300">${escapeHTML(v.meaning)}</div>
+            </div>
+            <button onclick="speakMandarin('${escapeAttr(v.hanzi)}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500">
+              🔊
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // History
+      const historyContainer = document.getElementById('history-list-container');
+      if (state.history.length === 0) {
+        historyContainer.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">Belum ada riwayat latihan.</div>`;
+      } else {
+        historyContainer.innerHTML = state.history.map((h) => `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 space-y-1 text-xs">
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>${h.direction === 'zh-id' ? '中 → ID' : 'ID → 中'} · ${h.time}</span>
+              <span class="font-bold text-jade-600 dark:text-jade-400">Skor: ${h.score ?? '-'}</span>
+            </div>
+            <div class="font-semibold text-slate-800 dark:text-slate-200 hanzi-text truncate">${escapeHTML(h.zh)}</div>
+            <div class="text-slate-500 dark:text-slate-400 truncate">Jawaban: ${escapeHTML(h.userAnswer)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 10. UTILITIES (SAFE ESCAPING & TOAST NOTIFICATIONS)
+    // =========================================================================
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      if (!str) return '';
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium shadow-xl border border-slate-700/50 dark:border-slate-200 animate-fade-up max-w-xs';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
